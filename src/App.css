@@ -1,0 +1,458 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #102d55;
+  --secondary: #087eaf;
+  --cyan: #65d6f5;
+  --light: #f4f8fc;
+  --text: #344054;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+.navbar {
+  height: 82px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 15px #0000000b;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--primary);
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.brand-icon {
+  background: var(--primary);
+  color: white;
+  padding: 8px 14px;
+  border-radius: 10px;
+}
+
+.brand small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--secondary);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.nav-links a:hover {
+  color: var(--secondary);
+}
+
+.nav-btn,
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  padding: 13px 23px;
+  border-radius: 7px;
+  display: inline-block;
+}
+
+.nav-btn:hover,
+.btn-primary:hover {
+  background: var(--secondary);
+}
+
+.menu-toggle {
+  display: none;
+  border: none;
+  background: none;
+  font-size: 26px;
+}
+
+.hero {
+  padding: 85px 7%;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 60px;
+  align-items: center;
+  background: var(--light);
+  min-height: 620px;
+}
+
+.hero-tag,
+.section-tag {
+  color: var(--secondary);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 5vw, 60px);
+  line-height: 1.15;
+  color: var(--primary);
+  margin: 22px 0;
+}
+
+.hero h1 span,
+.about-content h2 span {
+  color: var(--secondary);
+}
+
+.hero-content>p {
+  max-width: 520px;
+  margin-bottom: 30px;
+  font-size: 16px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn-outline {
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  padding: 12px 23px;
+  border-radius: 7px;
+}
+
+.hero-image {
+  position: relative;
+}
+
+.hero-image img,
+.about-image img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 18px;
+}
+
+.floating-card {
+  position: absolute;
+  bottom: 25px;
+  left: -25px;
+  background: white;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 8px 35px #00000020;
+}
+
+.floating-card>span {
+  font-size: 30px;
+}
+
+.floating-card p {
+  font-size: 12px;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 40px;
+  margin-top: 45px;
+}
+
+.hero-stats h3 {
+  color: var(--primary);
+  font-size: 20px;
+}
+
+.hero-stats p {
+  font-size: 13px;
+}
+
+.section {
+  padding: 90px 7%;
+}
+
+.about {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 70px;
+}
+
+.about-content h2,
+.section-heading h2,
+.contact-info h2 {
+  font-size: 38px;
+  line-height: 1.2;
+  color: var(--primary);
+  margin: 15px 0;
+}
+
+.about-content p {
+  margin-bottom: 15px;
+}
+
+.about-content ul {
+  list-style: none;
+  margin: 25px 0;
+}
+
+.about-content li {
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.courses {
+  background: var(--light);
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading p {
+  color: #667085;
+}
+
+.course-grid,
+.benefit-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.course-card,
+.benefit-card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  border: 1px solid #e7edf4;
+  transition: 0.3s;
+}
+
+.course-card:hover,
+.benefit-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 30px #102d5515;
+}
+
+.course-icon {
+  font-size: 36px;
+  margin-bottom: 15px;
+}
+
+.course-card h3,
+.benefit-card h3 {
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.course-card p,
+.benefit-card p {
+  font-size: 14px;
+  margin-bottom: 20px;
+  color: #667085;
+}
+
+.course-card a {
+  color: var(--secondary);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.benefit-card {
+  text-align: center;
+}
+
+.benefit-card span {
+  font-size: 38px;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  background: var(--light);
+  align-items: center;
+}
+
+.contact-info p {
+  margin: 20px 0;
+}
+
+.contact-detail {
+  margin-top: 20px;
+  font-weight: 600;
+}
+
+.contact-form {
+  background: white;
+  padding: 35px;
+  border-radius: 15px;
+  box-shadow: 0 10px 30px #00000008;
+}
+
+.contact-form h3 {
+  font-size: 24px;
+  color: var(--primary);
+  margin-bottom: 20px;
+}
+
+.contact-form input,
+.contact-form select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #d0d5dd;
+  border-radius: 7px;
+  margin-bottom: 15px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.contact-form button {
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.footer {
+  background: var(--primary);
+  color: white;
+  padding: 50px 7% 25px;
+  text-align: center;
+}
+
+.footer h2 {
+  font-size: 30px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 25px 0;
+  flex-wrap: wrap;
+}
+
+.footer-links a:hover {
+  color: var(--cyan);
+}
+
+.copyright {
+  border-top: 1px solid #ffffff30;
+  padding-top: 20px;
+  margin-top: 25px;
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+
+  .hero,
+  .about,
+  .contact {
+    grid-template-columns: 1fr;
+  }
+
+  .course-grid,
+  .benefit-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-image {
+    margin: 20px;
+  }
+}
+
+@media (max-width: 650px) {
+  .navbar {
+    height: 70px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 25px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+
+  .hero {
+    padding: 65px 6%;
+  }
+
+  .hero h1 {
+    font-size: 39px;
+  }
+
+  .hero-stats {
+    gap: 20px;
+  }
+
+  .hero-image img,
+  .about-image img {
+    height: 280px;
+  }
+
+  .section {
+    padding: 65px 6%;
+  }
+
+  .section-heading h2,
+  .about-content h2,
+  .contact-info h2 {
+    font-size: 30px;
+  }
+
+  .course-grid,
+  .benefit-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .floating-card {
+    left: -10px;
+  }
+}
