@@ -1,47 +1,71 @@
 
 import { useState } from "react";
+import emailjs from "@emailjs/browser";
 
 function Contact() {
     const [form, setForm] = useState({
         name: "",
         phone: "",
-        course: ""
+        course: "",
     });
 
-    const handleSubmit = (e) => {
+    const [loading, setLoading] = useState(false);
+    const [status, setStatus] = useState("");
+
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
-        // Replace with your WhatsApp number
-        const whatsappNumber = "916202235508";
+        setLoading(true);
+        setStatus("");
 
-        const message = `
-Hello SkillBridge Computer Academy!
+        try {
+            await emailjs.send(
+                import.meta.env.VITE_EMAILJS_SERVICE_ID,
+                import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+                {
+                    from_name: form.name,
+                    phone: form.phone,
+                    course: form.course,
+                },
+                {
+                    publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+                }
+            );
 
-Name: ${form.name}
-Phone: ${form.phone}
-Interested Course: ${form.course}
+            setStatus("success");
+            setForm({
+                name: "",
+                phone: "",
+                course: "",
+            });
 
-I want to know more about admission.
-    `;
+        } catch (error) {
+            console.error("EmailJS Error:", error);
 
-        const url =
-            `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+            console.log("Error status:", error.status);
+            console.log("Error message:", error.text);
 
-        window.open(url, "_blank", "noopener,noreferrer");
+            setStatus("error");
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
         <section className="section contact" id="contact">
+
             <div className="contact-info">
                 <span className="section-tag">GET IN TOUCH</span>
+
                 <h2>Start Your Learning Journey Today!</h2>
+
                 <p>
                     Have questions about our courses?
                     Contact us for admission details.
                 </p>
 
                 <div className="contact-detail">
-                    📧 +91 6202235508
+                    📧 info@skillbridgeinfo.in
                 </div>
 
                 <div className="contact-detail">
@@ -49,18 +73,18 @@ I want to know more about admission.
                 </div>
 
                 <div className="contact-detail">
-                    📍 Kashmar, Jharkhand
+                    📍 Daltonganj, Jharkhand
                 </div>
             </div>
 
-            <form className="contact-form" onSubmit={handleSubmit}>
+            <form
+                className="contact-form"
+                onSubmit={handleSubmit}
+            >
                 <h3>Admission Enquiry</h3>
 
                 <input
                     type="text"
-                    name="name"
-                    aria-label="Your full name"
-                    autoComplete="name"
                     placeholder="Your Full Name"
                     required
                     value={form.name}
@@ -71,13 +95,8 @@ I want to know more about admission.
 
                 <input
                     type="tel"
-                    name="phone"
-                    aria-label="Mobile number"
-                    autoComplete="tel"
-                    inputMode="numeric"
                     placeholder="Mobile Number"
                     pattern="[0-9]{10}"
-                    maxLength="10"
                     required
                     value={form.phone}
                     onChange={(e) =>
@@ -86,8 +105,6 @@ I want to know more about admission.
                 />
 
                 <select
-                    name="course"
-                    aria-label="Interested course"
                     required
                     value={form.course}
                     onChange={(e) =>
@@ -95,17 +112,38 @@ I want to know more about admission.
                     }
                 >
                     <option value="">Select Course</option>
-                    <option>DCA</option>
-                    <option>ADCA</option>
-                    <option>Basic Computer</option>
-                    <option>Tally & Accounting</option>
-                    <option>Programming</option>
-                    <option>Web Development</option>
+                    <option value="DCA">DCA</option>
+                    <option value="ADCA">ADCA</option>
+                    <option value="Basic Computer">Basic Computer</option>
+                    <option value="Tally & Accounting">
+                        Tally & Accounting
+                    </option>
+                    <option value="Programming">Programming</option>
+                    <option value="Web Development">
+                        Web Development
+                    </option>
                 </select>
 
-                <button type="submit" className="btn-primary">
-                    Submit Enquiry →
+                <button
+                    type="submit"
+                    className="btn-primary"
+                    disabled={loading}
+                >
+                    {loading ? "Sending..." : "Submit Enquiry →"}
                 </button>
+
+                {status === "success" && (
+                    <p className="success-message">
+                        ✓ Enquiry submitted successfully! We will contact you soon.
+                    </p>
+                )}
+
+                {status === "error" && (
+                    <p className="error-message">
+                        ✗ Unable to send enquiry. Please try again.
+                    </p>
+                )}
+
             </form>
         </section>
     );

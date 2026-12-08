@@ -368,7 +368,22 @@ a {
 .footer-links a:hover {
   color: var(--cyan);
 }
+.contact-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
 
+.success-message {
+  color: #15803d;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.error-message {
+  color: #dc2626;
+  margin-top: 15px;
+  font-size: 14px;
+}
 .copyright {
   border-top: 1px solid #ffffff30;
   padding-top: 20px;
