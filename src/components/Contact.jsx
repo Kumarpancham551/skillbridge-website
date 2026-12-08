@@ -73,7 +73,7 @@ function Contact() {
                 </div>
 
                 <div className="contact-detail">
-                    📍 Daltonganj, Jharkhand
+                    📍Pashar,Kasmar, Jharkhand
                 </div>
             </div>
 
