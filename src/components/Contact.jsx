@@ -23,7 +23,7 @@ function Contact() {
                 import.meta.env.VITE_EMAILJS_SERVICE_ID,
                 import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
                 {
-                    from_name: form.name,
+                    name: form.name,
                     phone: form.phone,
                     course: form.course,
                 },
