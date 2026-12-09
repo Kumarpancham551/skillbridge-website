@@ -1,16 +1,67 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
+import { COURSES } from "../data/courses";
+
+const COURSE_OPTIONS = [
+    { value: "basic", label: "Basic Computer Course", catalogId: "basic" },
+    { value: "dca", label: "DCA (6 months)", price: "₹1,500", catalogId: "dca" },
+    { value: "adca", label: "ADCA (12 months)", price: "₹4,500", catalogId: "dca" },
+    { value: "tally", label: "Tally & Accounting", catalogId: "tally" },
+    { value: "coding", label: "Programming & Web Development", catalogId: "coding" },
+    { value: "ai", label: "AI Courses", catalogId: "ai" },
+    { value: "school", label: "Classes 6–10 & 11–12", catalogId: "school" },
+];
 
 function Contact() {
     const [form, setForm] = useState({
         name: "",
         phone: "",
         course: "",
+        price: "",
+        timing: "",
     });
 
     const [loading, setLoading] = useState(false);
     const [status, setStatus] = useState("");
+
+    const selectedCourse = COURSE_OPTIONS.find((course) => course.value === form.course);
+    const availableTimings = selectedCourse
+        ? COURSES.find((course) => course.id === selectedCourse.catalogId)?.slots || []
+        : [];
+
+    useEffect(() => {
+        const handleCourseEnquiry = (event) => {
+            const option = COURSE_OPTIONS.find((course) => course.value === event.detail.courseId);
+            if (!option) return;
+
+            const course = COURSES.find((item) => item.id === option.catalogId);
+            const timing = course?.slots.includes(event.detail.slot) ? event.detail.slot : course?.slots[0] || "";
+            setForm((current) => ({
+                name: current.name,
+                phone: current.phone,
+                course: option.value,
+                price: option.price || course?.fee || "",
+                timing,
+            }));
+            setStatus("");
+        };
+
+        window.addEventListener("skillbridge:course-enquiry", handleCourseEnquiry);
+        return () => window.removeEventListener("skillbridge:course-enquiry", handleCourseEnquiry);
+    }, []);
+
+    const handleCourseChange = (courseValue) => {
+        const option = COURSE_OPTIONS.find((course) => course.value === courseValue);
+        const course = COURSES.find((item) => item.id === option?.catalogId);
+
+        setForm((current) => ({
+            ...current,
+            course: courseValue,
+            price: option?.price || course?.fee || "",
+            timing: course?.slots[0] || "",
+        }));
+    };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -25,7 +76,9 @@ function Contact() {
                 {
                     name: form.name,
                     phone: form.phone,
-                    course: form.course,
+                    course: selectedCourse?.label || form.course,
+                    price: form.price,
+                    timing: form.timing,
                 },
                 {
                     publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
@@ -37,6 +90,8 @@ function Contact() {
                 name: "",
                 phone: "",
                 course: "",
+                price: "",
+                timing: "",
             });
 
         } catch (error) {
@@ -107,21 +162,32 @@ function Contact() {
                 <select
                     required
                     value={form.course}
-                    onChange={(e) =>
-                        setForm({ ...form, course: e.target.value })
-                    }
+                    onChange={(e) => handleCourseChange(e.target.value)}
                 >
                     <option value="">Select Course</option>
-                    <option value="DCA">DCA</option>
-                    <option value="ADCA">ADCA</option>
-                    <option value="Basic Computer">Basic Computer</option>
-                    <option value="Tally & Accounting">
-                        Tally & Accounting
-                    </option>
-                    <option value="Programming">Programming</option>
-                    <option value="Web Development">
-                        Web Development
-                    </option>
+                    {COURSE_OPTIONS.map((course) => (
+                        <option key={course.value} value={course.value}>{course.label}</option>
+                    ))}
+                </select>
+
+                <input
+                    type="text"
+                    aria-label="Course price"
+                    placeholder="Course Price"
+                    value={form.price}
+                    readOnly
+                />
+
+                <select
+                    required
+                    value={form.timing}
+                    disabled={!form.course}
+                    onChange={(e) => setForm({ ...form, timing: e.target.value })}
+                >
+                    <option value="">Select Batch Timing</option>
+                    {availableTimings.map((timing) => (
+                        <option key={timing} value={timing}>{timing}</option>
+                    ))}
                 </select>
 
                 <button
