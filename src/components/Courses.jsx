@@ -1,22 +1,49 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { COURSES } from '../data/courses';
 
 function Courses() {
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [selectedSlot, setSelectedSlot] = useState('');
+  const closeButtonRef = useRef(null);
+  const modalRef = useRef(null);
+  const previouslyFocusedRef = useRef(null);
 
   useEffect(() => {
     if (!selectedCourse) return;
+    previouslyFocusedRef.current = document.activeElement;
+    closeButtonRef.current?.focus();
+
     const handleKeyDown = (event) => {
-      if (event.key === 'Escape') setSelectedCourse(null);
+      if (event.key === 'Escape') {
+        setSelectedCourse(null);
+      }
+
+      if (event.key === 'Tab' && modalRef.current) {
+        const focusableElements = modalRef.current.querySelectorAll(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (event.shiftKey && document.activeElement === firstElement) {
+          event.preventDefault();
+          lastElement?.focus();
+        } else if (!event.shiftKey && document.activeElement === lastElement) {
+          event.preventDefault();
+          firstElement?.focus();
+        }
+      }
     };
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKeyDown);
     return () => {
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
+      previouslyFocusedRef.current?.focus();
     };
   }, [selectedCourse]);
+
+  const closeModal = () => setSelectedCourse(null);
 
   const openSyllabus = (course) => {
     setSelectedSlot(course.slots[0]);
@@ -66,8 +93,8 @@ function Courses() {
       </div>
 
       {selectedCourse && (
-        <div className="course-modal-backdrop" role="presentation" onMouseDown={() => setSelectedCourse(null)}>
-          <div className="course-modal" role="dialog" aria-modal="true" aria-labelledby="course-modal-title" onMouseDown={(event) => event.stopPropagation()}>
+        <div className="course-modal-backdrop" role="presentation" onMouseDown={closeModal}>
+          <div ref={modalRef} className="course-modal" role="dialog" aria-modal="true" aria-labelledby="course-modal-title" onMouseDown={(event) => event.stopPropagation()}>
             <div className="modal-header">
               <div>
                 <div className="modal-meta"><span>{selectedCourse.duration}</span><i>•</i><span>{selectedCourse.level}</span></div>
@@ -75,7 +102,7 @@ function Courses() {
                 <p>{selectedCourse.titleHi}</p>
                 <strong className="modal-fee">{selectedCourse.fee}</strong>
               </div>
-              <button type="button" className="modal-close" onClick={() => setSelectedCourse(null)} aria-label="Close syllabus">×</button>
+              <button ref={closeButtonRef} type="button" className="modal-close" onClick={closeModal} aria-label="Close syllabus">×</button>
             </div>
             <div className="modal-body">
               <p className="modal-summary">{selectedCourse.summary}</p>

@@ -69,10 +69,20 @@ function Contact() {
         setLoading(true);
         setStatus("");
 
+        const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+        const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+        const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+        if (!serviceId || !templateId || !publicKey) {
+            setStatus("configuration-error");
+            setLoading(false);
+            return;
+        }
+
         try {
             await emailjs.send(
-                import.meta.env.VITE_EMAILJS_SERVICE_ID,
-                import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+                serviceId,
+                templateId,
                 {
                     name: form.name,
                     phone: form.phone,
@@ -81,7 +91,7 @@ function Contact() {
                     timing: form.timing,
                 },
                 {
-                    publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+                    publicKey,
                 }
             );
 
@@ -94,12 +104,7 @@ function Contact() {
                 timing: "",
             });
 
-        } catch (error) {
-            console.error("EmailJS Error:", error);
-
-            console.log("Error status:", error.status);
-            console.log("Error message:", error.text);
-
+        } catch {
             setStatus("error");
         } finally {
             setLoading(false);
@@ -128,7 +133,7 @@ function Contact() {
                 </div>
 
                 <div className="contact-detail">
-                    📍Pashar,Kasmar, Jharkhand
+                    📍Pashar, Kasmar, Jharkhand
                 </div>
             </div>
 
@@ -141,6 +146,7 @@ function Contact() {
                 <input
                     type="text"
                     placeholder="Your Full Name"
+                    aria-label="Your full name"
                     required
                     value={form.name}
                     onChange={(e) =>
@@ -151,6 +157,7 @@ function Contact() {
                 <input
                     type="tel"
                     placeholder="Mobile Number"
+                    aria-label="Mobile number"
                     pattern="[0-9]{10}"
                     required
                     value={form.phone}
@@ -199,14 +206,20 @@ function Contact() {
                 </button>
 
                 {status === "success" && (
-                    <p className="success-message">
+                    <p className="success-message" role="status" aria-live="polite">
                         ✓ Enquiry submitted successfully! We will contact you soon.
                     </p>
                 )}
 
                 {status === "error" && (
-                    <p className="error-message">
+                    <p className="error-message" role="alert" aria-live="assertive">
                         ✗ Unable to send enquiry. Please try again.
+                    </p>
+                )}
+
+                {status === "configuration-error" && (
+                    <p className="error-message" role="alert" aria-live="assertive">
+                        ✗ Enquiry service is unavailable. Please contact SkillBridge directly.
                     </p>
                 )}
 

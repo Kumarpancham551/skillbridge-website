@@ -1,11 +1,16 @@
 
+import aboutImage from "../assets/about.jpg";
+
 function About() {
     return (
         <section className="section about" id="about">
             <div className="about-image">
                 <img
-                    src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000"
+                    src={aboutImage}
                     alt="Computer education"
+                    width="1000"
+                    height="667"
+                    loading="lazy"
                 />
             </div>
 

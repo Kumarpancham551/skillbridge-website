@@ -1,5 +1,5 @@
 
-const COPYRIGHT_YEAR = 2026;
+const COPYRIGHT_YEAR = new Date().getFullYear();
 
 function Footer() {
     return (

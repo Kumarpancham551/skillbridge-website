@@ -1,4 +1,6 @@
 
+import heroTeamImage from "../assets/hero-team.jpg";
+
 function Hero() {
     return (
         <section className="hero" id="home">
@@ -47,8 +49,11 @@ function Hero() {
 
             <div className="hero-image">
                 <img
-                    src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1000"
+                    src={heroTeamImage}
                     alt="Students learning together"
+                    width="1000"
+                    height="667"
+                    fetchPriority="high"
                 />
                 <div className="floating-card">
                     <span>💻</span>
